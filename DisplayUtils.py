@@ -16,7 +16,7 @@ tool_path = r"D:\winTools\lenovoKeyboardTools\MultiMonitorTool.exe"  # 改为你
 if getattr(sys, 'frozen', False):
     # 如果是 PyInstaller 打包后的程序
     exe_path = os.path.join(os.path.dirname(sys.executable), "LaunchGPU.exe")
-    tool_path = os.path.join(os.path.dirname(tool_path), "MultiMonitorTool.exe")
+    tool_path = os.path.join(os.path.dirname(sys.executable), "MultiMonitorTool.exe")
 
 
 # CONFIG_PATH = os.path.join(os.path.dirname(exe_path), "LaunchGPU.exe")

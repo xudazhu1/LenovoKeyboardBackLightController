@@ -21,8 +21,11 @@
 - 直接调用联想智能引擎内置的 `UIKeypadBacklight.dll`，走 `\\.\EnergyDrv` 驱动
 
 ### 显示模式
-- `Optimus` / `NVIDIA` 切换
-- 沿用原有实现（调用 `LaunchGPU.exe`），本次未改动
+- `Optimus(自动/集显)` / `NVIDIA(独显直连)` 切换
+- 切换独显是调用 `LaunchGPU.exe`，模拟启动一个游戏让英伟达控制面板误判后启动独显模式
+- 切换回自动/集显是调用`[devcon.exe](devcon.exe)`的功能, 实测最高支持win11 23h2, 再高好像不行
+- 需要在英伟达控制面板/NVIDIA APP把LaunchGPU.exe这个程序的自动显示切换改成开, 并且显卡显示模式的总开关应当是自动而不是独显直连或者集显
+- 需要电脑本身支持独显直连, 也就是支持高级显示设置(Advanced Optimus)
 
 ### FnLock（新）
 - `功能键(关)` / `F键(开)`
