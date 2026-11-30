@@ -1,7 +1,29 @@
 {
-  "startup": false,
+  "startup": true,
   "close_behavior": "minimize",
   "last_mode": "HIGH",
+  "last_fnlock": "F键(开)",
+  "apply_backlight_on_start": true,
+  "apply_fnlock_on_start": true,
+  "apply_performance_on_start": true,
+  "performance": {
+    "ac": "野兽",
+    "battery": "节能"
+  },
   "needRefreshDevice": false,
-  "refreshDevice": "ACPI\\VEN_TIAS&DEV_2781&SUBSYS_17AA38BE"
+  "refreshDevice": "ACPI\\VEN_TIAS&DEV_2781&SUBSYS_17AA38BE",
+  "cpu_power": {
+    "enabled": true,
+    "auto_apply": true,
+    "apply_on_start": true,
+    "tau": 128,
+    "ac": {
+      "pl1": 69.625,
+      "pl2": 75.375
+    },
+    "battery": {
+      "pl1": 45.0,
+      "pl2": 60.0
+    }
+  }
 }

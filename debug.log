@@ -1,0 +1,204 @@
+PS C:\Users\xudaz> Get-WmiObject -Namespace root\wmi -List | Where-Object Name -like "*Lenovo*"
+
+
+   NameSpace:ROOT\wmi
+
+Name                                Methods              Properties
+----                                -------              ----------
+LENOVO_GAMEZONE_SMART_FAN_MODE_E... {}                   {Active, InstanceName, mode, SECURITY_DESCRIPTOR...}
+LENOVO_UTILITY_EVENT                {}                   {Active, InstanceName, PressTypeDataVal, SECURITY_DESCRIPTOR...}
+LENOVO_LIGHTING_EVENT               {}                   {Active, InstanceName, Key_ID, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_SMART_FAN_SETTIN... {}                   {Active, InstanceName, mode, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_KEYLOCK_STATUS_E... {}                   {Active, InstanceName, KeyLockState, SECURITY_DESCRIPTOR...}
+LENOVO_SR_EVENT                     {}                   {Active, InstanceName, PostSystemStatus, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_TEMP_EVENT          {}                   {Active, InstanceName, SECURITY_DESCRIPTOR, TempChangeEventId...}
+LENOVO_GAMEZONE_THERMAL_MODE_EVENT  {}                   {Active, InstanceName, mode, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_LIGHT_PROFILE_CH... {}                   {Active, EventId, InstanceName, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_OC_EVENT            {}                   {Active, InstanceName, OCButtonValue, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_FAN_COOLING_EVENT   {}                   {Active, EventId, InstanceName, SECURITY_DESCRIPTOR...}
+LENOVO_GAMEZONE_POWER_CHARGE_MOD... {}                   {Active, InstanceName, mode, SECURITY_DESCRIPTOR...}
+LENOVO_BTKBD_EVENT                  {}                   {Active, InstanceName, SECURITY_DESCRIPTOR, Status...}
+LENOVO_GAMEZONE_GPU_TEMP_EVENT      {}                   {Active, GpuTempChangeEventId, InstanceName, SECURITY_DESCRIPTOR...}
+LENOVO_AC_PD_EVENT                  {}                   {AC_PD_Status, Active, InstanceName, SECURITY_DESCRIPTOR...}
+LENOVO_UTILITY_DATA                 {GetIfSupportOrVe... {Active, InstanceName}
+LENOVO_INTERNAL_PANEL_REFRESH_RA... {}                   {Active, DefaultRefreshRate, InstanceName, InternalPanelHwID...}
+LENOVO_TCON_DATA                    {SetTconSwitch}      {Active, InstanceName}
+LENOVO_GAMEZONE_DATA                {GetIRTemp, GetTh... {Active, InstanceName}
+LENOVO_SR_DATA                      {GetDataValue, St... {Active, InstanceName}
+LENOVO_FAN_TABLE_DATA               {}                   {Active, CurrentFanMaxSpeed, CurrentFanMinSpeed, DesignMaxFanSpeedNumber...}
+LENOVO_FAN_METHOD                   {Fan_Get_Table, F... {Active, InstanceName}
+LENOVO_CPU_METHOD                   {CPU_Set_OC_Data}    {Active, InstanceName}
+LENOVO_FAN_MAX_SPEED_DATA           {}                   {Active, Fan_CurrentMaxSpeed, Fan_DefaultMaxSpeed, Fan_Flag...}
+LENOVO_CAPABILITY_DATA_00           {}                   {Active, Capability, DefaultValue, IDs...}
+LENOVO_CAPABILITY_DATA_01           {}                   {Active, Capability, DefaultValue, IDs...}
+LENOVO_GPU_OVERCLOCKING_DATA        {}                   {Active, Capability, ClockID, defaultvalue...}
+LENOVO_OTHER_METHOD                 {GetFeatureValue,... {Active, InstanceName}
+LENOVO_PANEL_METHOD                 {Panel_Get_Suppor... {Active, InstanceName}
+LENOVO_CPU_OVERCLOCKING_DATA        {}                   {Active, CpuType, DefaultValue, InstanceName...}
+Lenovo_SystemElement                {}                   {}
+Lenovo_BatteryInformation           {}                   {Active, CurrentSetting, InstanceName}
+LENOVO_MEMORY_OC_DATA               {}                   {Active, InstanceName, MEM_OC_Ability, MEM_OC_Customize_Frequency...}
+LENOVO_INTELLIGENT_OP_LIST          {}                   {Active, InstanceName, mode, processname}
+LENOVO_CPU_PL1_Tau_DATA             {}                   {Active, InstanceName, TauValue}
+LENOVO_GPU_METHOD                   {}                   {Active, InstanceName}
+LENOVO_LIGHTING_DATA                {}                   {Active, Brightness_Level, Control_Interface, Default_Brightness_Level...}
+LENOVO_GAMEZONE_CPU_OC_DATA         {}                   {Active, DefaultValue, InstanceName, Interval...}
+LENOVO_LIGHTING_METHOD              {Get_Lighting_Cur... {Active, InstanceName}
+LENOVO_GAMEZONE_GPU_OC_DATA         {}                   {Active, Capability, ClockID, defaultvalue...}
+LENOVO_MEMORY_METHOD                {MEM_Get_OC_Statu... {Active, InstanceName}
+
+PS C:\Users\xudaz> Get-WmiObject -Namespace root\wmi -Class LENOVO_GAMEZONE_DATA | Get-Member -MemberType Method
+
+
+   TypeName:System.Management.ManagementObject#root\wmi\LENOVO_GAMEZONE_DATA
+
+Name                          MemberType Definition
+----                          ---------- ----------
+GetBIOSOCMode                 Method     System.Management.ManagementBaseObject GetBIOSOCMode()
+GetCpuFrequency               Method     System.Management.ManagementBaseObject GetCpuFrequency()
+GetCPUTemp                    Method     System.Management.ManagementBaseObject GetCPUTemp()
+GetDGPUHWId                   Method     System.Management.ManagementBaseObject GetDGPUHWId()
+GetFan1Speed                  Method     System.Management.ManagementBaseObject GetFan1Speed()
+GetFan2Speed                  Method     System.Management.ManagementBaseObject GetFan2Speed()
+GetFanCoolingStatus           Method     System.Management.ManagementBaseObject GetFanCoolingStatus()
+GetFanCount                   Method     System.Management.ManagementBaseObject GetFanCount()
+GetFanMaxSpeed                Method     System.Management.ManagementBaseObject GetFanMaxSpeed()
+GetGpuGpsState                Method     System.Management.ManagementBaseObject GetGpuGpsState()
+GetGPUOCPow                   Method     System.Management.ManagementBaseObject GetGPUOCPow()
+GetGPUOCType                  Method     System.Management.ManagementBaseObject GetGPUOCType()
+GetGPUPow                     Method     System.Management.ManagementBaseObject GetGPUPow()
+GetGPUTemp                    Method     System.Management.ManagementBaseObject GetGPUTemp()
+GetGSyncStatus                Method     System.Management.ManagementBaseObject GetGSyncStatus()
+GetHardwareInfoSupportVersion Method     System.Management.ManagementBaseObject GetHardwareInfoSupportVersion()
+GetIGPUModeStatus             Method     System.Management.ManagementBaseObject GetIGPUModeStatus()
+GetIntelligentSubMode         Method     System.Management.ManagementBaseObject GetIntelligentSubMode()
+GetIRTemp                     Method     System.Management.ManagementBaseObject GetIRTemp()
+GetKeyboardfeaturelist        Method     System.Management.ManagementBaseObject GetKeyboardfeaturelist()
+GetKeyboardLight              Method     System.Management.ManagementBaseObject GetKeyboardLight()
+GetLearningProfileCount       Method     System.Management.ManagementBaseObject GetLearningProfileCount()
+GetMacrokeyCount              Method     System.Management.ManagementBaseObject GetMacrokeyCount()
+GetMacrokeyScancode           Method     System.Management.ManagementBaseObject GetMacrokeyScancode(System.UInt32 idx)
+GetMemoryOCInfo               Method     System.Management.ManagementBaseObject GetMemoryOCInfo()
+GetODStatus                   Method     System.Management.ManagementBaseObject GetODStatus()
+GetPowerChargeMode            Method     System.Management.ManagementBaseObject GetPowerChargeMode()
+GetProductInfo                Method     System.Management.ManagementBaseObject GetProductInfo()
+GetSmartFanMode               Method     System.Management.ManagementBaseObject GetSmartFanMode()
+GetSmartFanSetting            Method     System.Management.ManagementBaseObject GetSmartFanSetting()
+GetThermalMode                Method     System.Management.ManagementBaseObject GetThermalMode()
+GetThermalTableID             Method     System.Management.ManagementBaseObject GetThermalTableID()
+GetTPStatus                   Method     System.Management.ManagementBaseObject GetTPStatus()
+GetTriggerTemperatureValue    Method     System.Management.ManagementBaseObject GetTriggerTemperatureValue()
+GetVersion                    Method     System.Management.ManagementBaseObject GetVersion()
+GetWaterCoolingStatus         Method     System.Management.ManagementBaseObject GetWaterCoolingStatus()
+GetWinKeyStatus               Method     System.Management.ManagementBaseObject GetWinKeyStatus()
+IsACFitForOC                  Method     System.Management.ManagementBaseObject IsACFitForOC()
+IsBIOSSupportOC               Method     System.Management.ManagementBaseObject IsBIOSSupportOC()
+IsChangedYLog                 Method     System.Management.ManagementBaseObject IsChangedYLog()
+IsRestoreOCValue              Method     System.Management.ManagementBaseObject IsRestoreOCValue(System.UInt32 idx)
+IsSupportCpuOC                Method     System.Management.ManagementBaseObject IsSupportCpuOC()
+IsSupportDisableTP            Method     System.Management.ManagementBaseObject IsSupportDisableTP()
+IsSupportDisableWinKey        Method     System.Management.ManagementBaseObject IsSupportDisableWinKey()
+IsSupportFanCooling           Method     System.Management.ManagementBaseObject IsSupportFanCooling()
+IsSupportGpuOC                Method     System.Management.ManagementBaseObject IsSupportGpuOC()
+IsSupportGSync                Method     System.Management.ManagementBaseObject IsSupportGSync()
+IsSupportIGPUMode             Method     System.Management.ManagementBaseObject IsSupportIGPUMode()
+IsSupportLightingFeature      Method     System.Management.ManagementBaseObject IsSupportLightingFeature()
+IsSupportOD                   Method     System.Management.ManagementBaseObject IsSupportOD()
+IsSupportSmartFan             Method     System.Management.ManagementBaseObject IsSupportSmartFan()
+IsSupportWaterCooling         Method     System.Management.ManagementBaseObject IsSupportWaterCooling()
+NotifyDGPUStatus              Method     System.Management.ManagementBaseObject NotifyDGPUStatus(System.UInt32 status)
+SetBIOSOC                     Method     System.Management.ManagementBaseObject SetBIOSOC(System.UInt32 Data)
+SetDDSControlOwner            Method     System.Management.ManagementBaseObject SetDDSControlOwner(System.UInt32 Data)
+SetFanCooling                 Method     System.Management.ManagementBaseObject SetFanCooling(System.UInt32 Data)
+SetGpuGpsState                Method     System.Management.ManagementBaseObject SetGpuGpsState(System.UInt32 Data)
+SetGSyncStatus                Method     System.Management.ManagementBaseObject SetGSyncStatus(System.UInt32 Data)
+SetIGPUModeStatus             Method     System.Management.ManagementBaseObject SetIGPUModeStatus(System.UInt32 mode)
+SetIntelligentSubMode         Method     System.Management.ManagementBaseObject SetIntelligentSubMode(System.UInt32 Data)
+SetKeyboardLight              Method     System.Management.ManagementBaseObject SetKeyboardLight(System.UInt32 Data)
+SetLightControlOwner          Method     System.Management.ManagementBaseObject SetLightControlOwner(System.UInt32 Data)
+SetODStatus                   Method     System.Management.ManagementBaseObject SetODStatus(System.UInt32 Data)
+SetSmartFanMode               Method     System.Management.ManagementBaseObject SetSmartFanMode(System.UInt32 Data)
+SetThermalTableID             Method     System.Management.ManagementBaseObject SetThermalTableID(System.UInt32 Data)
+SetTPStatus                   Method     System.Management.ManagementBaseObject SetTPStatus(System.UInt32 Data)
+SetWaterCoolingStatus         Method     System.Management.ManagementBaseObject SetWaterCoolingStatus(System.UInt32 Data)
+SetWinKeyStatus               Method     System.Management.ManagementBaseObject SetWinKeyStatus(System.UInt32 Data)
+
+PS C:\Users\xudaz> Get-CimClass -Namespace root\wmi -ClassName LENOVO_GAMEZONE_DATA | Select-Object -Expand CimClassMethods
+
+Name                          ReturnType Parameters      Qualifiers
+----                          ---------- ----------      ----------
+GetIRTemp                        Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetThermalTableID                Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetThermalTableID                Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportGpuOC                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGpuGpsState                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetGpuGpsState                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetFanCount                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetFan1Speed                     Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetFan2Speed                     Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetFanMaxSpeed                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetVersion                       Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportFanCooling              Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetFanCooling                    Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportCpuOC                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsBIOSSupportOC                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetBIOSOC                        Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetTriggerTemperatureValue       Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetCPUTemp                       Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGPUTemp                       Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetFanCoolingStatus              Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportDisableWinKey           Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetWinKeyStatus                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetWinKeyStatus                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportDisableTP               Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetTPStatus                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetTPStatus                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGPUPow                        Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGPUOCPow                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGPUOCType                     Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetKeyboardfeaturelist           Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetMemoryOCInfo                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportWaterCooling            Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetWaterCoolingStatus            Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetWaterCoolingStatus            Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportLightingFeature         Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetKeyboardLight                 Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetKeyboardLight                 Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetMacrokeyScancode              Boolean {idx, scancode} {Description, Implemented, WmiMethodId}
+GetMacrokeyCount                 Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportGSync                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetGSyncStatus                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetGSyncStatus                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportSmartFan                Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetSmartFanMode                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetSmartFanMode                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetSmartFanSetting               Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetPowerChargeMode               Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetProductInfo                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportOD                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetODStatus                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetODStatus                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetLightControlOwner             Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetDDSControlOwner               Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsRestoreOCValue                 Boolean {idx, Data}     {Description, Implemented, WmiMethodId}
+GetThermalMode                   Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetBIOSOCMode                    Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetIntelligentSubMode            Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetIntelligentSubMode            Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetHardwareInfoSupportVersion    Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetCpuFrequency                  Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetLearningProfileCount          Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsACFitForOC                     Boolean {Data}          {Description, Implemented, WmiMethodId}
+IsSupportIGPUMode                Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetIGPUModeStatus                Boolean {Data}          {Description, Implemented, WmiMethodId}
+SetIGPUModeStatus                Boolean {mode, Data}    {Description, Implemented, WmiMethodId}
+NotifyDGPUStatus                 Boolean {status, Data}  {Description, Implemented, WmiMethodId}
+IsChangedYLog                    Boolean {Data}          {Description, Implemented, WmiMethodId}
+GetDGPUHWId                      Boolean {Data}          {Description, Implemented, WmiMethodId}
+
+# 查看参数定义
+PS C:\Users\xudaz> (Get-CimClass -Namespace root\wmi -ClassName LENOVO_GAMEZONE_DATA).CimClassMethods | Where-Object Name -eq "GetSmartFanMode" | Select-Object -Expand Parameters
+
+Name CimType Qualifiers             ReferenceClassName
+---- ------- ----------             ------------------
+Data  UInt32 {Description, ID, out}

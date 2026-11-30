@@ -2,6 +2,7 @@ import os
 import subprocess
 import sys
 import time
+from datetime import datetime
 
 # DEVICE_ID = "ACPI\VEN_TIAS&DEV_2781&SUBSYS_17AA38BE"
 if getattr(sys, 'frozen', False):
@@ -53,7 +54,7 @@ def set_device_state(device_id, target_state):
         print(f"    当前状态: {current_state}")
 
         if (target_state == "disable" and current_state == "disabled") or \
-           (target_state == "enable" and current_state == "enabled"):
+           (target_state == "enable" and current_state != "disabled"):
             print("    ✅ 状态设置成功")
             return True
         else:
@@ -64,19 +65,21 @@ def set_device_state(device_id, target_state):
 
 
 def disable_enable_device(device_id):
-    print("=== 禁用设备 ===")
+    print(f"{datetime.now()}=== 禁用设备 ===")
     if not set_device_state(device_id, "disable"):
-        print("[X] 禁用失败，终止流程")
+        print(f"{datetime.now()}[X] 禁用失败，终止流程")
         return
 
     time.sleep(1)
 
-    print("=== 启用设备 ===")
+    print(f"{datetime.now()}=== 启用设备 ===")
     if not set_device_state(device_id, "enable"):
-        print("[X] 启用失败")
+        print(f"{datetime.now()}[X] 启用失败")
     else:
-        print("[√] 启用成功")
+        print(f"{datetime.now()}[√] 启用成功")
 
 
 if __name__ == "__main__":
-    disable_enable_device(r"ACPI\VEN_TIAS&DEV_2781&SUBSYS_17AA38BE")
+    while True:
+        disable_enable_device(r"PCI\VEN_8086&DEV_A71D&SUBSYS_381917AA&REV_00")
+        time.sleep(2)

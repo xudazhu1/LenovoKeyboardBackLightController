@@ -88,7 +88,7 @@ def diable_now_display():
     # 主显示器
     primary = get_primary_display()
     if primary:
-        print("⭐ 主显示器:")
+        print(f"⭐ 主显示器:{primary['Name']}")
         # 使用Name禁用独显显示器 系统会自动切换回集成显卡
         subprocess.run([tool_path, "/disable", primary["Name"]])
         # for key, val in primary.items():
@@ -123,3 +123,5 @@ def switch_Optimus():
             pass
 
 
+if __name__ == "__main__":
+    diable_now_display()
